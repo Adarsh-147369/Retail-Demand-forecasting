@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title}">Retail Demand Forecasting</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 th:text="${title}">NextGen Retail Demand Forecasting Website</h1>
+            <div class="model-status" th:classappend="${modelLoaded} ? 'model-loaded' : 'model-not-loaded'">
+                <span th:if="${modelLoaded}">✓ Model Loaded</span>
+                <span th:unless="${modelLoaded}">✗ Model Not Loaded</span>
+            </div>
+        </header>
+
+        <div class="content">
+            <!-- Upload Section -->
+            <div class="section">
+                <h2>📁 Upload Data</h2>
+                <div class="form-group">
+                    <label for="fileInput">Select CSV File:</label>
+                    <input type="file" id="fileInput" accept=".csv">
+                </div>
+                <button onclick="uploadFile()">Upload File</button>
+                <div id="uploadMessage" class="message"></div>
+
+                <div id="previewSection" class="hidden">
+                    <h3 style="margin-top: 25px; color: #374151;">Data Preview (First 10 Rows)</h3>
+                    <div style="overflow-x: auto;">
+                        <table id="previewTable">
+                            <thead>
+                                <tr>
+                                    <th>Product ID</th>
+                                    <th>Date</th>
+                                    <th>Store ID</th>
+                                    <th>Sales Quantity</th>
+                                    <th>Price</th>
+                                    <th>Promotions</th>
+                                    <th>Seasonality</th>
+                                </tr>
+                            </thead>
+                            <tbody id="previewBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Training Section -->
+            <div class="section">
+                <h2>🎯 Train Model</h2>
+                <button id="trainButton" onclick="trainModel()" disabled>Train Model</button>
+                <div id="trainMessage" class="message"></div>
+            </div>
+
+            <!-- Prediction Section -->
+            <div class="section">
+                <h2>🔮 Predict Demand</h2>
+                <div class="form-group">
+                    <label for="productId">Product ID:</label>
+                    <input type="number" id="productId" placeholder="Enter Product ID">
+                </div>
+                <button id="predictButton" onclick="predict()" disabled th:disabled="${!modelLoaded}">
+                    Predict Next 7 Days Demand
+                </button>
+                <div id="predictMessage" class="message"></div>
+
+                <div id="resultsSection" class="hidden">
+                    <h3 style="margin-top: 25px; color: #374151;">Prediction Results</h3>
+                    <table id="resultsTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Predicted Demand</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsBody">
+                        </tbody>
+                    </table>
+
+                    <div class="chart-container">
+                        <canvas id="demandChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/script.js"></script>
+</body>
+</html>
